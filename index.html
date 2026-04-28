@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Preview - Markdownリアルタイムプレビューア</title>
+    <meta name="description" content="Markdownをブラウザ上でリアルタイムプレビュー。ダークモード対応、ファイル入出力、オフライン対応の軽量PWA。">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MD Preview">
+    <meta name="application-name" content="MD Preview">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233b82f6'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="canonical" href="https://md-preview.app/">
+
+    <!-- Preconnect for performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <h1>MD Preview</h1>
+            <p class="subtitle">Markdownをリアルタイムでプレビュー</p>
+            <div class="header-controls">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="テーマを切り替え">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-label">ダークモード</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container" role="main">
+            <section class="editor-panel" aria-label="Markdownエディター">
+                <div class="editor-toolbar" role="toolbar" aria-label="エディターツールバー">
+                    <span class="toolbar-title" id="editor-title">エディター</span>
+                    <div class="toolbar-actions">
+                        <button id="import-btn" title="Markdownファイルをインポート" type="button" aria-label="ファイルをインポート">📁 インポート</button>
+                        <button id="export-btn" title="Markdownファイルとしてエクスポート" type="button" aria-label="ファイルをエクスポート">💾 エクスポート</button>
+                        <button id="clear-btn" title="エディターの内容をクリア" type="button" aria-label="内容をクリア">🗑️ クリア</button>
+                    </div>
+                    <div class="font-size-controls">
+                        <button id="font-decrease" title="フォントサイズを小さく" type="button" aria-label="フォントサイズを縮小">A−</button>
+                        <span id="font-size-display" aria-live="polite" role="status">16px</span>
+                        <button id="font-increase" title="フォントサイズを大きく" type="button" aria-label="フォントサイズを拡大">A+</button>
+                    </div>
+                </div>
+                <textarea id="markdown-input"
+                    placeholder="# ここにMarkdownを記入してください..."
+                    aria-label="Markdown入力エリア"
+                    spellcheck="false"
+                    autocomplete="off"># ようこそ、MD Previewへ！
+
+このアプリはMarkdownをリアルタイムでプレビューできるツールです。
+
+## 特徴
+- リアルタイムプレビュー
+- ダークモード / ライトモード切替
+- ファイルのインポート / エクスポート
+- 設定不要、プライバシー保護
+
+## 使い方
+1. 左のエリアにMarkdownを記入
+2. 右のエリアでリアルタイムプレビューを確認
+3. 上部のボタンでテーマを切替
+4. ファイルメニューからインポート / エクスポート
+
+`コード` も **太字** や *斜体* もサポート</textarea>
+            </section>
+
+            <section class="preview-panel" aria-label="プレビュー">
+                <div class="preview-header">
+                    <span class="toolbar-title">プレビュー</span>
+                </div>
+                <div id="preview-output" role="region" aria-live="polite" aria-atomic="true">
+                    <p>ここにプレビューが表示されます…</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Donation Section (Ko-fi / Buy Me a Coffee) -->
+        <section class="donation-section" aria-label="サポート">
+            <p>☕ このアプリが気に入ったら、開発者にコーヒーをご馳走してください！</p>
+            <div class="donation-buttons">
+                <a class="donation-btn btn-kofi" href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" aria-label="Ko-fiでサポート">
+                    ☕ Ko-fiで支援
+                </a>
+                <a class="donation-btn btn-bmc" href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffeeでサポート">
+                    🧡 Buy Me a Coffee
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p><small>Made with ❤️ for Markdown lovers &bull; <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> &bull; <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">投げ銭</a></small></p>
+        </footer>
+    </div>
+
+    <input type="file" id="file-input" accept=".md,.txt,.markdown" hidden aria-hidden="true">
+
+    <script src="script.js"></script>
+</body>
+</html>

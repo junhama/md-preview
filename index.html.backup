@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Preview - Markdownプレビューア</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>MD Preview</h1>
+            <p>Markdownをリアルタイムでプレビュー</p>
+            <div class="theme-toggle" id="theme-toggle">
+                <span>🌙 ダークモード</span>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="editor-container">
+                <textarea id="markdown-input" placeholder="# ここにMarkdownを記入してください...">
+# ようこそ、MD Previewへ！
+
+このアプリはMarkdownをリアルタイムでプレビューできるツールです。
+
+## 特徴
+- リアルタイムプレビュー
+- ダークモード/ライトモード切替
+- ファイルのインポート/エクスポート
+- 設定不要、プライバシー保護
+
+## 使い方
+1. 左のエリアにMarkdownを記入
+2. 右のエリアでリアルタイムプレビューを確認
+3. 上部のボタンでテーマを切替
+4. ファイルメニューからインポート/エクスポート
+
+```javascript
+// コードブロックもサポート
+console.log("Hello, MD Preview!");
+```
+</textarea>
+                <div class="editor-toolbar">
+                    <button id="import-btn">📁 インポート</button>
+                    <button id="export-btn">💾 エクスポート</button>
+                    <button id="clear-btn">🗑️ クリア</button>
+                    <div class="font-size-control">
+                        <button id="font-decrease">A-</button>
+                        <span id="font-size-display">16px</span>
+                        <button id="font-increase">A+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-container">
+                <div id="preview-output">
+                    <p>ここにプレビューが表示されます...</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Made with ❤️ for Markdown lovers</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

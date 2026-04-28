@@ -1,0 +1,13 @@
+{
+  "app_name": "md-preview",
+  "version": "V1",
+  "created_at": "2026-04-26T13:04:39+09:00",
+  "current_stage": "1_todo",
+  "qa_bouncebacks": 0,
+  "last_updated": "2026-04-26T13:04:39+09:00",
+  "monetize_type": "PWA + 投げ銭（Buy Me a Coffee / Ko-fi）",
+  "platform": "pwa",
+  "category": "utility",
+  "deployed_at": null,
+  "deploy_url": null
+}
